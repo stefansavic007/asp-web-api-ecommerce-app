@@ -15,16 +15,18 @@ public class CreateUserCommandHandler : ICommandHandler<CreateUserCommand, Guid>
         _usersRepository = usersRepository;
     }
 
-    public Task<Result<Guid>> Handle(CreateUserCommand request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
-        // var user = User.Create(
-        //     name: UserName.Create(request.Value.Name),
-        //     email: Email.Create(request.Value.Email).Value,
-        //     password: Password.Create(request.Value.Password).Value,
-        //     phoneNumber: PhoneNumber.Create(request.Value.PhoneNumber).Value,
-        //     role: Enum.Parse<User.UserRole>(request.Value.Role)
-        // );
+        var user = User.Create(
+            name: UserName.Create(request.Value.Name).Value,
+            email: Email.Create(request.Value.Email).Value,
+            password: Password.Create(request.Value.Password).Value,
+            phoneNumber: PhoneNumber.Create(request.Value.PhoneNumber).Value,
+            role: Enum.Parse<User.UserRole>(request.Value.Role)
+        );
         
-        throw new NotImplementedException();
+        return (await _usersRepository.Add(user, cancellationToken)).Map<Result<Guid>>(
+            onSuccess: () => Result<Guid>.Success(user.Id.Value),
+            onFailure: errors => Result<Guid>.Failure(errors));
     }
 }
