@@ -1,4 +1,5 @@
 using System.Reflection;
+using EcommerceProject.Application.Common.Interfaces;
 using EcommerceProject.Core.Models.Categories;
 using EcommerceProject.Core.Models.Orders;
 using EcommerceProject.Core.Models.Orders.Entities;
@@ -9,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EcommerceProject.Persistence;
 
-public class StoreDbContext : DbContext
+public class StoreDbContext : DbContext, IApplicationDbContext
 {
     public DbSet<Product> Products { get; set; }
     public DbSet<Category> Categories { get; set; }
